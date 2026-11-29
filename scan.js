@@ -25,14 +25,14 @@
   ctx.clearRect(0,0,W,H);
   for(const p of pts){if(p.x>sxp)continue;
    const near=Math.max(0,1-(sxp-p.x)/90);
-   ctx.fillStyle=p.rub?`rgba(242,169,59,${p.a*.9})`:`rgba(159,196,232,${Math.min(1,p.a+near*.5)})`;
+   ctx.fillStyle=p.rub?`rgba(208,87,74,${p.a*.9})`:`rgba(239,230,218,${Math.min(1,p.a+near*.5)})`;
    ctx.fillRect(p.x,p.y,p.s+near*1.2,p.s+near*1.2);}
-  if(sweep<1){const g=ctx.createLinearGradient(sxp-120,0,sxp,0);g.addColorStop(0,'rgba(159,196,232,0)');g.addColorStop(1,'rgba(159,196,232,.22)');ctx.fillStyle=g;ctx.fillRect(sxp-120,0,120,H);ctx.fillStyle='rgba(220,236,250,.9)';ctx.fillRect(sxp,0,1.5,H);}
-  if(rt>0){const L=len(route)*rt;ctx.save();ctx.strokeStyle='#f2a93b';ctx.lineWidth=2.5;ctx.setLineDash([9,6]);ctx.beginPath();ctx.moveTo(route[0][0],route[0][1]);let acc=0;
+  if(sweep<1){const g=ctx.createLinearGradient(sxp-120,0,sxp,0);g.addColorStop(0,'rgba(239,230,218,0)');g.addColorStop(1,'rgba(239,230,218,.22)');ctx.fillStyle=g;ctx.fillRect(sxp-120,0,120,H);ctx.fillStyle='rgba(246,239,231,.9)';ctx.fillRect(sxp,0,1.5,H);}
+  if(rt>0){const L=len(route)*rt;ctx.save();ctx.strokeStyle='#e8a87c';ctx.lineWidth=2.5;ctx.setLineDash([9,6]);ctx.beginPath();ctx.moveTo(route[0][0],route[0][1]);let acc=0;
    for(let i=1;i<route.length;i++){const a=route[i-1],b=route[i],d=Math.hypot(b[0]-a[0],b[1]-a[1]);if(acc+d>=L){const f=(L-acc)/d;ctx.lineTo(a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f);break}ctx.lineTo(b[0],b[1]);acc+=d}
    ctx.stroke();ctx.restore();}
   // soft shade bottom-left for legibility
-  const g2=ctx.createRadialGradient(W*.12,H*.78,0,W*.12,H*.78,Math.max(W,H)*.62);g2.addColorStop(0,'rgba(15,30,46,.94)');g2.addColorStop(.55,'rgba(15,30,46,.75)');g2.addColorStop(1,'rgba(15,30,46,0)');ctx.fillStyle=g2;ctx.fillRect(0,0,W,H);
+  const g2=ctx.createRadialGradient(W*.12,H*.78,0,W*.12,H*.78,Math.max(W,H)*.62);g2.addColorStop(0,'rgba(42,10,18,.94)');g2.addColorStop(.55,'rgba(42,10,18,.75)');g2.addColorStop(1,'rgba(42,10,18,0)');ctx.fillStyle=g2;ctx.fillRect(0,0,W,H);
  }
  function loop(ts){if(start===null)start=ts;const t=ts-start;draw(t);if(!reduce&&t<4200)requestAnimationFrame(loop)}
  build();requestAnimationFrame(loop);
