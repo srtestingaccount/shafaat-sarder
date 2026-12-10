@@ -91,3 +91,4 @@ footer{background:var(--bg-deep);color:var(--muted);padding:36px 0;font-size:15p
 footer a{color:var(--cream)}
 footer p{margin:3px 0}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.hero p.purpose{font-size:16px;color:var(--muted);margin-top:12px;max-width:52ch}
