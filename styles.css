@@ -92,3 +92,12 @@ footer a{color:var(--cream)}
 footer p{margin:3px 0}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .hero p.purpose{font-size:16px;color:var(--muted);margin-top:12px;max-width:52ch}
+.toc{list-style:none;margin:0;padding:0;border-top:1px solid var(--cream)}
+.toc li{display:grid;gap:2px 28px;padding:16px 0;border-bottom:1px solid var(--rule)}
+@media(min-width:720px){.toc li{grid-template-columns:220px minmax(0,1fr);align-items:baseline}}
+.toc a{font-family:var(--display);font-weight:500;font-size:22px;letter-spacing:-.02em;color:var(--cream)}
+.toc span{color:var(--text)}
+.refs p{margin:0 0 10px;padding-left:2em;text-indent:-2em;max-width:72ch}
+.legend b.fire{background:var(--peach)}
+.legend b.water{background:#bcd6e6}
+@media(max-width:819px){.hero .wrap{padding-top:350px}}
